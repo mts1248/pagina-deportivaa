@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Tienda Deportiva</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    color: white;
+    background-image: url("https://images.unsplash.com/photo-1517649763962-0c623066013b");
+    background-size: cover;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: 0;
+}
+
+body * { position: relative; z-index: 1; }
+
+header {
+    text-align: center;
+    padding: 30px;
+    font-size: 30px;
+    color: #00ffcc;
+}
+
+/* MENÚ */
+.container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    padding: 40px;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    padding: 30px;
+    text-align: center;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.card:hover { transform: scale(1.05); }
+
+/* PRODUCTOS */
+.productos {
+    display: none;
+    padding: 20px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.producto {
+    background: rgba(255,255,255,0.1);
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.producto img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+}
+
+.producto p {
+    color: #00ffcc;
+    font-weight: bold;
+}
+
+.volver {
+    margin: 20px;
+    display: inline-block;
+    cursor: pointer;
+    color: #00ffcc;
+}
+</style>
+</head>
+
+<body>
+
+<header>🏆 TIENDA DEPORTIVA</header>
+
+<!-- MENÚ -->
+<div class="container" id="menu">
+    <div class="card" onclick="mostrar('futbol')">⚽ Fútbol</div>
+    <div class="card" onclick="mostrar('basquet')">🏀 Básquetbol</div>
+    <div class="card" onclick="mostrar('tenis')">🎾 Tenis</div>
+    <div class="card" onclick="mostrar('boxeo')">🥊 Boxeo</div>
+</div>
+
+<!-- FUTBOL -->
+<div id="futbol" class="productos">
+    <span class="volver" onclick="volver()">⬅ Volver</span>
+    <div class="grid">
+
+        <div class="producto">
+            <img src="https://images.openai.com/thumbnails/url/AeBWwnicDcnxDkJAHADgJ8Ixi7O1li7KZNaI-qfpHGfjHH4qj9Xj9Db1_ft9PxxATo6mMUHHRQIrFXgIpNYTFNBQlfadNvFeykbUm2H9P2cbldinyYHpgeWemnNOPIlPT8Uc95Az9kozFHgtD6xt3LHdlYSi4zTj5B3h0sXPtL7Pbnpvi9IeZ0gsESVTERJpYfvSImO5oV2Su7mhQ-XzB6yKypwpMUKM7GM8hNcfq-890g">
+            <h3>Balón Profesional</h3>
+            <p>$29.990</p>
+        </div>
+
+        <div class="producto">
+            <img src="https://images.openai.com/thumbnails/url/9OdmAHicDclJDoIwAADAFymLuEBiTEHrBqRGUOnFQGtAQkulBcVX-R1_o3Od76dQSkhH026cNL1QNzpQGTeHuVSpupMhqZkmi1qIO88Xj_n_HBBSe02OctC0-2i0s90Wec_mbPEZhjUElPJqJgkGOlxN9l2cWGYwdZMkc30rABDrEaTvZYjxxj15NqF5eO2EbyCGohKmrH0H4mIYbJz3nm_0idUjFlevQwe2uEDl8wdE_z30">
+            <h3>Botines Nike</h3>
+            <p>$89.990</p>
+        </div>
+
+        <div class="producto">
+            <img src="https://images.openai.com/thumbnails/url/YeAaD3icDclJDoIwAADAFykKokBiDIslGoRKiAgXo0DY7GJbhfoqv-NvdK7z_TRCUG4pSoULJqmoyom4YW1ac3EVbTEtCFJ4Qyhtcb15rP9n2WFp-kXy1mEXxOkL5v4lqxEbhxEts5aB0-qYR6ZOZNKYQB-i4HLfj3nqbXF32DnYrkqJZ6zzcR9zDbjLM_Q85ELch4c3NB6-RLHaDa5DnvNKBVmZ3ClbsHyPIgmM4w_2qz-p">
+            <h3>Canilleras</h3>
+            <p>$12.990</p>
+        </div>
+
+    </div>
+</div>
+
+<!-- BASQUET -->
+<div id="basquet" class="productos">
+    <span class="volver" onclick="volver()">⬅ Volver</span>
+    <div class="grid">
+
+        <div class="producto">
+            <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519">
+            <h3>Zapatillas Básquet</h3>
+            <p>$79.990</p>
+        </div>
+
+        <div class="producto">
+            <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5">
+            <h3>Zapatillas Nike</h3>
+            <p>$99.990</p>
+        </div>
+
+    </div>
+</div>
+
+<!-- TENIS -->
+<div id="tenis" class="productos">
+    <span class="volver" onclick="volver()">⬅ Volver</span>
+    <div class="grid">
+
+        <div class="producto">
+            <img src="https://images.unsplash.com/photo-1599058918144-1ffabb6ab9a0">
+            <h3>Raqueta</h3>
+            <p>$59.990</p>
+        </div>
+
+        <div class="producto">
+            <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b">
+            <h3>Pelotas</h3>
+            <p>$9.990</p>
+        </div>
+
+    </div>
+</div>
+
+<!-- BOXEO -->
+<div id="boxeo" class="productos">
+    <span class="volver" onclick="volver()">⬅ Volver</span>
+    <div class="grid">
+
+        <div class="producto">
+            <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e">
+            <h3>Guantes</h3>
+            <p>$34.990</p>
+        </div>
+
+        <div class="producto">
+            <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61">
+            <h3>Saco</h3>
+            <p>$89.990</p>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function mostrar(seccion) {
+    document.getElementById("menu").style.display = "none";
+    document.getElementById(seccion).style.display = "block";
+}
+
+function volver() {
+    document.getElementById("menu").style.display = "grid";
+    document.querySelectorAll(".productos").forEach(sec => sec.style.display = "none");
+}
+</script>
+
+</body>
+</html>
